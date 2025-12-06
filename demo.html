@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediSure - Health Insurance</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header>MediSure - Health Insurance Portal</header>
+
+<!-- Navbar -->
+<nav id="navbar" class="hidden">
+  <a onclick="showSection('dashboard')">Dashboard</a>
+  <a onclick="showSection('profile')">Profile</a>
+  <a onclick="showSection('calculator')">Calculator</a>
+  <a onclick="logout()">Logout</a>
+</nav>
+
+<!-- Signup Page -->
+<div class="container" id="signupBox">
+  <h2>Create Account</h2>
+  <input type="text" id="signupName" placeholder="Full Name" required>
+  <input type="email" id="signupEmail" placeholder="Email" required>
+  <input type="password" id="signupPassword" placeholder="Password" required>
+  <button onclick="signup()">Sign Up</button>
+  <p>Already have an account? <a onclick="showLogin()">Login</a></p>
+</div>
+
+<!-- Login Page -->
+<div class="container hidden" id="loginBox">
+  <h2>Login</h2>
+  <input type="email" id="loginEmail" placeholder="Email" required>
+  <input type="password" id="loginPassword" placeholder="Password" required>
+  <button onclick="login()">Login</button>
+  <p>Don't have an account? <a onclick="showSignup()">Sign Up</a></p>
+</div>
+
+<!-- Dashboard Container -->
+<div class="dashboard hidden" id="dashboardBox">
+  <button class="logout-btn" onclick="logout()">Logout</button>
+  <h2>Welcome, <strong id="userName"></strong> 👋</h2>
+
+  <!-- Dashboard Section -->
+  <div id="dashboardSection" class="section">
+    <h3>Health Insurance Plans</h3>
+    <table>
+      <tr>
+        <th>Plan</th>
+        <th>Coverage</th>
+        <th>Premium</th>
+        <th>Benefits</th>
+      </tr>
+      <tr>
+        <td>Basic Health Plan</td>
+        <td>₹2,00,000</td>
+        <td>₹499/mo</td>
+        <td>Hospitalization, Doctor Visits</td>
+      </tr>
+      <tr>
+        <td>Family Care Plan</td>
+        <td>₹5,00,000</td>
+        <td>₹999/mo</td>
+        <td>Family Coverage, Preventive Care</td>
+      </tr>
+      <tr>
+        <td>Premium Lifetime Plan</td>
+        <td>₹10,00,000</td>
+        <td>₹1,999/mo</td>
+        <td>Lifetime Coverage, All Benefits</td>
+      </tr>
+    </table>
+
+    <div class="section">
+      <h3>Health Tips</h3>
+      <div class="tip-card">💧 Drink at least 2 liters of water daily</div>
+      <div class="tip-card">🏃 Exercise 30 mins daily to stay fit</div>
+      <div class="tip-card">🥗 Eat balanced meals with veggies & fruits</div>
+    </div>
+
+    <div class="section">
+      <h3>Buy Plans</h3>
+      <div class="tip-card">
+        <strong>Basic Health Plan:</strong> ₹499/month
+        <button class="buy-btn" onclick="buyPlan('Basic Health Plan')">Buy</button>
+      </div>
+      <div class="tip-card">
+        <strong>Family Care Plan:</strong> ₹999/month
+        <button class="buy-btn" onclick="buyPlan('Family Care Plan')">Buy</button>
+      </div>
+      <div class="tip-card">
+        <strong>Premium Lifetime Plan:</strong> ₹1,999/month
+        <button class="buy-btn" onclick="buyPlan('Premium Lifetime Plan')">Buy</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Section -->
+  <div id="profileSection" class="section hidden">
+    <h3>User Profile</h3>
+    <p><strong>Name:</strong> <span id="profileName"></span></p>
+    <p><strong>Email:</strong> <span id="profileEmail"></span></p>
+    <p><strong>Purchased Plans:</strong> <span id="purchasedPlans">None</span></p>
+  </div>
+
+  <!-- Premium Calculator Section -->
+  <div id="calculatorSection" class="section hidden">
+    <h3>Premium Calculator</h3>
+    <input type="number" id="calcAge" placeholder="Enter Age">
+    <input type="number" id="calcCoverage" placeholder="Coverage in ₹">
+    <button onclick="calculatePremium()">Calculate</button>
+    <p id="premiumResult"></p>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>&copy; 2025 MediSure Insurance. All Rights Reserved.</footer>
+
+</body>
+<script src="script.js"></script>
+</html>
